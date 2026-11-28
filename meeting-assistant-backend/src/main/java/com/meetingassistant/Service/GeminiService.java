@@ -27,7 +27,7 @@ public class GeminiService {
 
     public String askGemini(String prompt) throws Exception {
 
-        String url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent";
+        String url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent";
 
         Map<String, Object> requestBody = Map.of(
                 "contents", List.of(
@@ -124,7 +124,7 @@ public class GeminiService {
             """ + transcript;
 
         String url =
-                "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent";
+                "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent";
 
         Map<String, Object> requestBody = Map.of(
                 "contents", List.of(
@@ -228,7 +228,7 @@ public class GeminiService {
 
         String jsonBody = objectMapper.writeValueAsString(requestBody);
 
-        String url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent";
+        String url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent";
 
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(url))

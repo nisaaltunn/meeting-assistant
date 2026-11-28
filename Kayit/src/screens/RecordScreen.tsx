@@ -334,7 +334,6 @@ const handleSaveMeeting = async () => {
 
   try {
     setIsSaving(true);
-
     const savedMeeting = await saveMeeting(
       {
         title: meetingTitle.trim(),
@@ -343,10 +342,16 @@ const handleSaveMeeting = async () => {
       },
       user.token
     );
-
-    setSavedMeetingId(savedMeeting.id);
+    
+    console.log('Kaydedilen toplantı yanıtı:', savedMeeting);
+    
+    if (!savedMeeting.meeting?.id) {
+      throw new Error('Toplantı kaydedildi ancak ID bilgisi alınamadı.');
+    }
+    
+    setSavedMeetingId(savedMeeting.meeting.id);
     setAnalysis(null);
-
+    
     Alert.alert('Başarılı', 'Toplantın başarıyla kaydedildi.');
     setMeetingTitle('');
 
